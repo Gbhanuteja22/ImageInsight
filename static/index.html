@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ImageInsight — AI Image Analysis</title>
+    <meta name="description" content="Extract text, describe images, and structure data with AI — all from your browser." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+
+    <!-- Mobile menu button -->
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+
+    <!-- ── Sidebar ──────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🔍</div>
+        <div class="brand-text">Image<span>Insight</span></div>
+      </div>
+
+      <ul class="nav">
+        <li><a href="#" id="nav-workspace" class="active">
+          <span class="nav-icon">⚡</span> Workspace
+        </a></li>
+        <li><a href="#" id="nav-history">
+          <span class="nav-icon">📋</span> History
+        </a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="mock-toggle">
+          <label for="mock-toggle">Demo Mode</label>
+          <label class="switch">
+            <input type="checkbox" id="mock-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main Content ─────────────────────────────────────── -->
+    <main class="content">
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <h1 class="page-title"><span class="icon">🔬</span>ImageInsight</h1>
+        <div class="status-pill" id="status-pill">
+          <span class="status-dot" id="status-dot"></span>
+          <span>Idle</span>
+        </div>
+      </header>
+
+      <!-- ════════════════ WORKSPACE PAGE ═══════════════════ -->
+      <div id="page-workspace">
+        <div class="grid">
+
+          <!-- Upload Card -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-label">Upload Image</span>
+            </div>
+            <div class="upload-zone" id="upload-zone">
+              <span class="icon">📤</span>
+              <p>Drag &amp; drop an image or <strong>click to browse</strong></p>
+              <input type="file" id="file-input" accept="image/*" />
+            </div>
+            <div class="file-info" id="file-info">No file selected</div>
+          </div>
+
+          <!-- Preview Card -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-label">Image Preview</span>
+            </div>
+            <div class="preview-box">
+              <img id="preview-img" alt="Preview" />
+              <div class="preview-placeholder" id="preview-placeholder">
+                <span class="icon">🖼️</span>
+                <div>Preview will appear here</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Card (full width) -->
+          <div class="card grid-full">
+            <div class="card-header">
+              <span class="card-label">Analysis Mode</span>
+              <span class="card-badge">Select &amp; Run</span>
+            </div>
+            <div class="mode-group">
+              <button class="mode-btn active" data-mode="ocr">📝 Extract Text</button>
+              <button class="mode-btn" data-mode="describe">🔍 Describe Image</button>
+              <button class="mode-btn" data-mode="structure">📊 Auto-Structure</button>
+              <button class="mode-btn" data-mode="analyze">📈 Word Analysis</button>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="run-btn">▶ Run</button>
+              <button class="btn btn-ghost" id="clear-btn">✕ Clear</button>
+            </div>
+          </div>
+
+          <!-- Output Card -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-label">Output</span>
+              <div class="actions">
+                <button class="btn btn-ghost" id="copy-btn" style="padding:6px 12px;font-size:.78rem">📋 Copy</button>
+                <button class="btn btn-ghost" id="download-btn" style="padding:6px 12px;font-size:.78rem">⬇ Download .txt</button>
+              </div>
+            </div>
+            <div class="output-box" id="output-box">Results will appear here.</div>
+            <div class="keyword-row">
+              <input class="keyword-input" id="keyword-input" placeholder="Highlight keywords (comma-separated)…" />
+              <button class="btn btn-ghost" id="highlight-btn" style="padding:6px 14px;font-size:.8rem">🔦 Highlight</button>
+            </div>
+          </div>
+
+          <!-- Frequency Card -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-label">Word Frequency</span>
+              <span class="card-badge">Top 10</span>
+            </div>
+            <ul class="freq-list" id="freq-list"></ul>
+            <div style="font-size:.78rem;color:var(--text-muted);">Run <strong>Word Analysis</strong> mode to populate this chart.</div>
+          </div>
+
+        </div><!-- /grid -->
+      </div><!-- /page-workspace -->
+
+      <!-- ════════════════ HISTORY PAGE ═════════════════════ -->
+      <div id="page-history" class="history-page">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+          <h2 style="font-size:1.1rem;font-weight:600;">Processing History</h2>
+          <button class="btn btn-ghost history-clear-btn" id="history-clear" style="padding:6px 14px;font-size:.78rem">🗑 Clear All</button>
+        </div>
+        <div class="history-empty" id="history-empty">
+          <span class="icon">📭</span>
+          <div>No processing history yet.<br/>Run an analysis to see results here.</div>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </div>
+
+    </main>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
